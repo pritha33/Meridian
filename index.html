@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search for a country and explore its basic information.">
+  <title>Meridian — Country Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Meridian home">
+        <span class="brand-icon" aria-hidden="true">🌍</span>
+        <span>Meri<span class="brand-light">dian</span></span>
+      </a>
+      <span class="topbar-note">Every country, mapped out</span>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> Live country data</div>
+      <h1 id="page-title">Find any country on the map.</h1>
+      <p class="hero-copy">Get the flag, capital, population, currency and languages for any country.</p>
+
+      <form class="search-form" id="searchForm" novalidate>
+        <label class="sr-only" for="countryInput">Enter a country name</label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="countryInput" name="country" type="text" placeholder="Try Japan, Egypt, or Canada..." autocomplete="off">
+        <button id="searchButton" type="submit">
+          <span>Search</span><span aria-hidden="true">→</span>
+        </button>
+      </form>
+      <div class="quick-search">
+        <span>Popular:</span>
+        <button type="button" class="quick-chip" data-country="Japan">Japan</button>
+        <button type="button" class="quick-chip" data-country="Egypt">Egypt</button>
+        <button type="button" class="quick-chip" data-country="Canada">Canada</button>
+        <button type="button" class="quick-chip" data-country="Bangladesh">Bangladesh</button>
+      </div>
+    </section>
+
+    <section class="content-area" aria-live="polite" aria-atomic="true">
+      <div id="messageArea" class="message-area">
+        <div class="welcome-card">
+          <div class="welcome-globe" aria-hidden="true">🌐</div>
+          <h2>Start with a country name</h2>
+          <p>Type a name above, or pick a popular one, and the details show up here.</p>
+          <div class="welcome-decoration" aria-hidden="true">
+            <span>✦</span><span>✧</span><span>✦</span>
+          </div>
+        </div>
+      </div>
+
+      <article id="countryCard" class="country-card" hidden>
+        <div class="country-heading">
+          <div class="flag-frame">
+            <img id="countryFlag" src="" alt="Country flag">
+          </div>
+          <div class="country-title">
+            <span class="result-label">Country profile</span>
+            <h2 id="countryName">—</h2>
+            <p id="countryRegion">—</p>
+          </div>
+          <span class="country-code" id="countryCode">—</span>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-icon">🏛️</span>
+            <div><span class="info-label">Capital</span><strong id="capital">—</strong></div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">🌎</span>
+            <div><span class="info-label">Region</span><strong id="region">—</strong></div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">📍</span>
+            <div><span class="info-label">Subregion</span><strong id="subregion">—</strong></div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">👥</span>
+            <div><span class="info-label">Population</span><strong id="population">—</strong></div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">💱</span>
+            <div><span class="info-label">Currency</span><strong id="currency">—</strong></div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">🗣️</span>
+            <div><span class="info-label">Official language(s)</span><strong id="languages">—</strong></div>
+          </div>
+        </div>
+        <p class="data-note">Country information provided by countries.dev.</p>
+      </article>
+    </section>
+
+    <footer class="footer">
+      
+      <span>Data source: <a href="https://countries.dev/" target="_blank" rel="noopener noreferrer">countries.dev API</a></span>
+    </footer>
+  </main>
+</body>
+</html>
